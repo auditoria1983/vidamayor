@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Lexend', system-ui, -apple-system, sans-serif;
+  
+  /* Paleta Ocre, Azul Pizarra y Crema - Regla 60-30-10 para +60 años */
+  --color-primary: #1E354D;              /* 30% Estructura: Azul pizarra profundo */
+  --color-primary-container: #2B4866;    /* Variación azul pizarra */
+  --color-primary-fixed: #F5E6D3;        /* Crema acentuado suave */
+  
+  --color-secondary: #CC7722;            /* 10% Acento principal: Ocre cálido */
+  --color-secondary-container: #E5984B;  /* Ocre luminoso para hover/etiquetas */
+  --color-secondary-fixed: #FDEBD0;      /* Fondo ocre muy suave */
+  
+  --color-tertiary: #7A4410;             /* Marrón ocre oscuro para detalles */
+  --color-tertiary-container: #9C5716;
+  --color-tertiary-fixed: #F9DFC4;
+  
+  --color-surface: #FFF7EF;              /* 60% Fondo principal: Crema cálido anti-fatiga */
+  --color-surface-container: #F5EBE0;    /* Contenedores suaves */
+  --color-surface-container-low: #FAF1E6;/* Secciones alternas (Catálogo) */
+  --color-surface-container-high: #EFE2D3;
+  --color-surface-container-lowest: #FFFFFF;
+  
+  --color-on-surface: #1A1A1A;           /* Texto principal gris carbón de alto contraste */
+  --color-on-surface-variant: #3D3833;   /* Texto secundario marrón grisáceo legible */
+  --color-outline-variant: #D5C5B3;      /* Bordes cálidos definidos */
+}
+
+body {
+  font-family: 'Lexend', system-ui, -apple-system, sans-serif;
+  background-color: #FFF7EF;
+  color: #1A1A1A;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   ADAPTACIÓN AUTOMÁTICA DE COLORES EXISTENTES A LA PALETA OCRE +60 AÑOS
+   (Mantiene intacto el frontend, componentes y conexión con MySQL)
+   ========================================================================== */
+
+/* 1. Fondos principales (60% Crema cálido #FFF7EF) */
+.bg-\[\#faf8ff\] {
+  background-color: #FFF7EF !important;
+}
+
+.bg-\[\#f2f3ff\],
+.bg-\[\#eaedff\],
+.bg-\[\#e2e7ff\] {
+  background-color: #FAF1E6 !important;
+}
+
+.bg-\[\#d2e4ff\],
+.bg-\[\#dae2fd\],
+.bg-\[\#ffdcc3\] {
+  background-color: #F9DFC4 !important;
+  color: #1A1A1A !important;
+}
+
+/* 2. Bloques estructurales y encabezados (30% Azul Pizarra #1E354D) */
+.bg-\[\#00355f\],
+.bg-\[\#0f4c81\],
+.bg-\[\#001c37\] {
+  background-color: #1E354D !important;
+  color: #FFFFFF !important;
+}
+
+/* 3. Botones de acción y acentos clave (10% Ocre #CC7722 con texto oscuro de alto contraste) */
+.bg-\[\#006d37\],
+.bg-\[\#522900\],
+.bg-\[\#733c00\] {
+  background-color: #CC7722 !important;
+  color: #111111 !important;
+  font-weight: 800 !important;
+  border: 2px solid #9C5716 !important;
+}
+
+.bg-\[\#006d37\]:hover,
+.bg-\[\#522900\]:hover,
+.bg-\[\#733c00\]:hover {
+  background-color: #B56517 !important;
+  color: #FFFFFF !important;
+}
+
+/* 4. Tipografía y jerarquía de lectura */
+.text-\[\#131b2e\],
+.text-\[\#001c37\] {
+  color: #1A1A1A !important;
+}
+
+.text-\[\#00355f\] {
+  color: #1E354D !important;
+}
+
+.text-\[\#006d37\] {
+  color: #9C5716 !important; /* Ocre oscuro legible sobre fondos claros */
+}
+
+.text-\[\#42474f\],
+.text-\[\#727780\] {
+  color: #3D3833 !important;
+}
+
+/* 5. Bordes cálidos y definidos */
+.border-\[\#e2e7ff\],
+.border-\[\#dae2fd\],
+.border-\[\#eaedff\],
+.border-\[\#c2c7d1\] {
+  border-color: #D5C5B3 !important;
+}
+
+/* 6. Mejoras de accesibilidad táctil y enfoque para mayores de 60 años */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #CC7722 !important;
+  outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+   NIVELES DE ZOOM DE ACCESIBILIDAD (Conservados intactos)
+   ========================================================================== */
+html.zoom-normal {
+  font-size: 16.5px !important;
+}
+
+html.zoom-large {
+  font-size: 19.5px !important;
+}
+
+html.zoom-xlarge {
+  font-size: 23px !important;
+}
+
+.zoom-normal { --text-scale: 1; }
+.zoom-large { --text-scale: 1.22; }
+.zoom-xlarge { --text-scale: 1.44; }
+
+/* ==========================================================================
+   MODO ALTO CONTRASTE (Conservado e integrado con tonos cálidos)
+   ========================================================================== */
+.high-contrast {
+  --color-primary: #0F1E2E;
+  --color-secondary: #CC7722;
+  --color-surface: #FFFFFF;
+  --color-surface-container: #F5EBE0;
+  --color-surface-container-low: #FAF1E6;
+  --color-on-surface: #000000;
+  --color-on-surface-variant: #111111;
+  filter: contrast(1.15);
+}
+
+.high-contrast * {
+  border-color: #000000 !important;
+}
+
+.high-contrast a, .high-contrast button {
+  outline-width: 2px;
+}
+
+/* ==========================================================================
+   VISIÓN NOCTURNA / MODO NOCHE - Descanso ocular (Conservado intacto)
+   ========================================================================== */
+html.night-vision,
+body.night-vision,
+.night-vision {
+  color-scheme: dark;
+  background-color: #0b1120 !important;
+  color: #f1f5f9 !important;
+}
+
+.night-vision header {
+  background-color: #0f172a !important;
+  border-color: #27354f !important;
+}
+
+.night-vision .bg-white {
+  background-color: #162036 !important;
+  color: #f1f5f9 !important;
+  border-color: #2b3b5c !important;
+}
+
+.night-vision .bg-\[\#faf8ff\],
+.night-vision .bg-\[\#f2f3ff\],
+.night-vision .bg-\[\#eaedff\],
+.night-vision .bg-\[\#e2e7ff\] {
+  background-color: #10192d !important;
+  color: #f1f5f9 !important;
+  border-color: #22304d !important;
+}
+
+.night-vision .text-\[\#131b2e\],
+.night-vision .text-\[\#00355f\],
+.night-vision .text-\[\#001c37\] {
+  color: #f8fafc !important;
+}
+
+.night-vision .text-\[\#42474f\],
+.night-vision .text-\[\#727780\] {
+  color: #cbd5e1 !important;
+}
+
+.night-vision .border-\[\#e2e7ff\],
+.night-vision .border-\[\#dae2fd\],
+.night-vision .border-\[\#eaedff\],
+.night-vision .border-\[\#c2c7d1\] {
+  border-color: #2b3b5c !important;
+}
+
+.night-vision input,
+.night-vision select {
+  background-color: #0b1120 !important;
+  color: #f8fafc !important;
+  border-color: #3b4d70 !important;
+}
+
+.night-vision input::placeholder {
+  color: #94a3b8 !important;
+}
+
+.night-vision .bg-\[\#d2e4ff\] {
+  background-color: #1e3a8a !important;
+  color: #dbeafe !important;
+}
+
+.night-vision .bg-\[\#ffdcc3\] {
+  background-color: #451a03 !important;
+  color: #fed7aa !important;
+}
+
+.night-vision .bg-\[\#dae2fd\] {
+  background-color: #1e293b !important;
+  color: #93c5fd !important;
+}

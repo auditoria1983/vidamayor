@@ -1,0 +1,10 @@
+{
+  "name": "Remix VidaMayor con backend mysql",
+  "description": "Portal de compras fácil, seguro y acompañado pensado para personas mayores de 60 años con opciones de asistencia telefónica y pago contra reembolso.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
